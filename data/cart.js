@@ -1,7 +1,8 @@
 let cartHtml = "";
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
-
+let cartCount = 0;
 cart.forEach((item) => {
+  cartCount = cartCount + item.quantity;
   cartHtml += `<div class="cart-item-container">
             <div class="delivery-date">
               Delivery date: Tuesday, June 21
@@ -80,4 +81,7 @@ cart.forEach((item) => {
 `;
 });
 document.querySelector(".order-summary").innerHTML =
-  cartHtml || "No Item is Seelctec";
+  cartHtml || "Cart is Empty!!";
+document.querySelector(
+  ".checkout-header-middle-section"
+).innerText = `Checkout  (${cartCount}) Items`;

@@ -66,6 +66,11 @@ document.querySelectorAll(".add-to-cart-button").forEach((button) => {
     const quantity = Number(
       button.closest(".product-container").querySelector(".select-value").value
     );
+
+    const cartEle = document.querySelector(".cart-quantity");
+    const cartQuantity = Number(cartEle.innerText);
+    console.log(cartQuantity);
+    cartEle.innerText = cartQuantity + quantity;
     const existingItem = cart.find((item) => item.productId === productId);
     if (existingItem) {
       existingItem.quantity += quantity;
