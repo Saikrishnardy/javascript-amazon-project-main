@@ -1,4 +1,6 @@
 let productsHtml = "";
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
 products.forEach((product) => {
   productsHtml += `<div class="product-container">
           <div class="product-image-container">
@@ -44,9 +46,12 @@ products.forEach((product) => {
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary" data-productName="${
+          <button class="add-to-cart-button button-primary" data-product-name="${
             product.name
-          }" data-productQuantity="$">
+          }"data-product-id="${product.id}"
+          data-product-price="${product.priceCents}" data-product-image="${
+    product.image
+  }">
             Add to Cart
           </button>
         </div>`;
@@ -54,14 +59,27 @@ products.forEach((product) => {
 document.querySelector(".products-grid").innerHTML = productsHtml;
 document.querySelectorAll(".add-to-cart-button").forEach((button) => {
   button.addEventListener("click", () => {
+    const productId = button.dataset.productId;
     const productName = button.dataset.productName;
+    const productPrice = button.dataset.productPrice;
+    const productImage = button.dataset.productImage;
     const quantity = Number(
       button.closest(".product-container").querySelector(".select-value").value
     );
-    cart.push({
-      productName: productName,
-      quantity: quantity,
-    });
+    const existingItem = cart.find((item) => item.productId === productId);
+    if (existingItem) {
+      existingItem.quantity += quantity;
+    } else {
+      cart.push({
+        productId: productId,
+        productName: productName,
+        quantity: quantity,
+        price: productPrice,
+        image: productImage,
+      });
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+
     console.log(cart);
   });
 });
